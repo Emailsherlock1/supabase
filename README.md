@@ -7,8 +7,11 @@ auth hook: Supabase calls it before it creates a new user, and the function asks
 the [EmailSherlock](https://www.hostsherlock.com) verify API whether to allow or
 reject the signup.
 
-It is a thin client over the public API at `api.emailsherlock.com`; there is no
-separate backend. Jira: EM-1030 (part of the Email-Guard epic, EM-956).
+It is a thin client over the public API at `api.hostsherlock.com`; there is no
+separate backend. Copies of the function deployed before 2026-12-21 call
+`api.emailsherlock.com`, the API's previous host name. It keeps working until a
+date we announce separately; redeploy the function before then.
+Jira: EM-1030 (part of the Email-Guard epic, EM-956).
 
 ## How it works
 
@@ -77,7 +80,7 @@ All via function secrets (see `.env.example`):
 | `EMAILSHERLOCK_TIMEOUT_MS` | `800` | Verify call timeout. |
 | `EMAILSHERLOCK_REJECT_MESSAGE` | generic | Message shown to a rejected user. |
 | `EMAILSHERLOCK_GUARD_TELEMETRY` | `false` | `true` sends best-effort domain-only telemetry (never the full address). |
-| `EMAILSHERLOCK_API_BASE_URL` | `https://api.emailsherlock.com` | Override for a staging host. |
+| `EMAILSHERLOCK_API_BASE_URL` | `https://api.hostsherlock.com` | Override for a staging host. |
 
 Policy belongs to you. The defaults block obvious junk (disposable, undeliverable)
 and let everything else through.

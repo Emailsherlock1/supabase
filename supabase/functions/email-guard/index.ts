@@ -24,7 +24,7 @@ import { Webhook } from "https://esm.sh/standardwebhooks@1.0.0";
 // ---------------------------------------------------------------------------
 
 const API_BASE_URL =
-  Deno.env.get("EMAILSHERLOCK_API_BASE_URL") ?? "https://api.emailsherlock.com";
+  Deno.env.get("EMAILSHERLOCK_API_BASE_URL") ?? "https://api.hostsherlock.com";
 const API_KEY = Deno.env.get("EMAILSHERLOCK_API_KEY") ?? "";
 
 // Which verify recommendations cause a reject. The API returns one of
